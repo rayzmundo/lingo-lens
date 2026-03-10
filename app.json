@@ -1,30 +1,60 @@
 {
   "expo": {
-    "name": "lingo-lens",
+    "name": "LingoLens",
     "slug": "lingo-lens",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
     "newArchEnabled": true,
+    "scheme": "lingolens",
     "splash": {
       "image": "./assets/splash-icon.png",
       "resizeMode": "contain",
-      "backgroundColor": "#ffffff"
+      "backgroundColor": "#1a1a2e"
     },
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "infoPlist": {
+        "NSCameraUsageDescription": "LingoLens uses your camera to identify objects and teach you their names in other languages."
+      },
+      "bundleIdentifier": "com.ramontec.lingolens",
+      "googleServicesFile": "./GoogleService-Info.plist"
     },
     "android": {
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
-        "backgroundColor": "#ffffff"
+        "backgroundColor": "#1a1a2e"
       },
       "edgeToEdgeEnabled": true,
-      "predictiveBackGestureEnabled": false
+      "predictiveBackGestureEnabled": false,
+      "permissions": [
+        "CAMERA",
+        "android.permission.CAMERA",
+        "android.permission.RECORD_AUDIO"
+      ],
+      "package": "com.ramontec.lingolens",
+      "googleServicesFile": "./google-services.json"
     },
     "web": {
       "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "LingoLens uses your camera to identify objects and teach you their names in other languages."
+        }
+      ],
+      "expo-apple-authentication",
+      "./plugins/withModularHeaders"
+    ],
+    "extra": {
+      "router": {},
+      "eas": {
+        "projectId": "93c0889d-cedd-44cd-96c0-ff0ab1770a66"
+      }
     }
   }
 }
